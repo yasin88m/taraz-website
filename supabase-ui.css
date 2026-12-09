@@ -108,10 +108,9 @@
 
 .waitlist-panel {
   margin-top: 28px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
+  background: transparent;
+  border: none;
+  padding: 28px 0 0;
   color: #FFFFFF;
 }
 
@@ -199,6 +198,6 @@
   }
 
   .waitlist-panel {
-    padding: 22px 18px;
+    padding: 22px 0 0;
   }
 }
