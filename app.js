@@ -350,7 +350,76 @@ function initTarazWebsite() {
     });
   }
 
+  initDifferentiatorsSlider();
   initSupabaseWebsiteIntegration();
+}
+
+function initDifferentiatorsSlider() {
+  const slider = document.getElementById('diffSlider');
+  const track = document.getElementById('diffTrack');
+  const dotsWrap = document.getElementById('diffDots');
+  const prevBtn = document.getElementById('diffPrevBtn');
+  const nextBtn = document.getElementById('diffNextBtn');
+  if (!slider || !track) return;
+
+  const cards = Array.from(track.querySelectorAll('.diff-card'));
+  if (cards.length === 0) return;
+
+  let current = 0;
+  let timer = null;
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = cards
+      .map((_, i) => `<button type="button" class="diff-dot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="اسلاید ${i + 1}"></button>`)
+      .join('');
+  }
+
+  function showSlide(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-active', i === current);
+    });
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll('.diff-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+      });
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(() => showSlide(current + 1), 5000);
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    showSlide(current - 1);
+    startAuto();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    showSlide(current + 1);
+    startAuto();
+  });
+
+  dotsWrap?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.diff-dot');
+    if (!btn) return;
+    showSlide(Number(btn.dataset.slide || 0));
+    startAuto();
+  });
+
+  slider.addEventListener('mouseenter', stopAuto);
+  slider.addEventListener('mouseleave', startAuto);
+
+  showSlide(0);
+  startAuto();
 }
 
 function getTarazSupabaseClient() {
@@ -363,12 +432,6 @@ function getTarazSupabaseClient() {
     window.__tarazSupabaseClient = window.supabase.createClient(url, publishableKey);
   }
   return window.__tarazSupabaseClient;
-}
-
-function translateAccountStatus(status) {
-  if (status === 'BANNED') return 'مسدود شده';
-  if (status === 'SUSPENDED') return 'تعلیق موقت';
-  return 'فعال';
 }
 
 async function initSupabaseWebsiteIntegration() {
@@ -448,134 +511,6 @@ async function initSupabaseWebsiteIntegration() {
       waitlistStatus.textContent = 'اطلاعات شما با موفقیت در سامانه تراز ثبت شد.';
       waitlistStatus.className = 'waitlist-status success';
     });
-  }
-
-  // 3. Website User Account Modal (Sign In / Sign Up / Profile View)
-  const authNavBtn = document.getElementById('authNavBtn');
-  const navLinks = document.getElementById('navLinks');
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const authModal = document.getElementById('authModal');
-  const authModalClose = document.getElementById('authModalClose');
-  const authGuestView = document.getElementById('authGuestView');
-  const authUserView = document.getElementById('authUserView');
-  const authLoginForm = document.getElementById('authLoginForm');
-  const authSignInBtn = document.getElementById('authSignInBtn');
-  const authSignUpBtn = document.getElementById('authSignUpBtn');
-  const authSignOutBtn = document.getElementById('authSignOutBtn');
-  const authFeedback = document.getElementById('authFeedback');
-
-  const openModal = () => {
-    if (navLinks) navLinks.classList.remove('open');
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
-    if (authModal) authModal.hidden = false;
-  };
-  const closeModal = () => {
-    if (authModal) authModal.hidden = true;
-  };
-
-  if (authNavBtn) authNavBtn.addEventListener('click', openModal);
-  if (authModalClose) authModalClose.addEventListener('click', closeModal);
-  if (authModal) {
-    authModal.addEventListener('click', (e) => {
-      if (e.target === authModal) closeModal();
-    });
-  }
-
-  async function syncAuthUi() {
-    if (!sb) return;
-    const { data: { session } } = await sb.auth.getSession();
-    const user = session?.user;
-    if (!user) {
-      if (authNavBtn) authNavBtn.textContent = 'ورود به حساب';
-      if (authGuestView) authGuestView.hidden = false;
-      if (authUserView) authUserView.hidden = true;
-      return;
-    }
-
-    if (authNavBtn) authNavBtn.textContent = 'حساب کاربری من';
-    if (authGuestView) authGuestView.hidden = true;
-    if (authUserView) authUserView.hidden = false;
-
-    const [profileRes, cardsRes, txRes] = await Promise.all([
-      sb.from('profiles').select('display_name, account_status, currency_view').eq('id', user.id).maybeSingle(),
-      sb.from('cards').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-      sb.from('transactions').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-    ]);
-
-    const profile = profileRes.data;
-    const displayNameEl = document.getElementById('userDisplayName');
-    const emailEl = document.getElementById('userEmailText');
-    const statusEl = document.getElementById('userStatusBadge');
-    const currencyEl = document.getElementById('userCurrencyText');
-    const cardsEl = document.getElementById('userCardsCount');
-    const txEl = document.getElementById('userTxCount');
-    const adminLink = document.getElementById('adminPortalLink');
-
-    if (displayNameEl) displayNameEl.textContent = profile?.display_name || user.email || 'کاربر تراز';
-    if (emailEl) emailEl.textContent = user.email || '';
-    if (statusEl) statusEl.textContent = translateAccountStatus(profile?.account_status);
-    if (currencyEl) currencyEl.textContent = profile?.currency_view === 'RIAL' ? 'ریال' : 'تومان';
-    if (cardsEl) cardsEl.textContent = String(cardsRes.count ?? 0);
-    if (txEl) txEl.textContent = String(txRes.count ?? 0);
-    if (adminLink) adminLink.hidden = user.app_metadata?.role !== 'admin';
-  }
-
-  if (authLoginForm) {
-    authLoginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!sb) {
-        if (authFeedback) authFeedback.textContent = 'اتصال به سرور برقرار نیست. لطفاً صفحه را رفرش کنید.';
-        return;
-      }
-      const email = document.getElementById('authEmail')?.value.trim() || '';
-      const password = document.getElementById('authPassword')?.value || '';
-      if (authSignInBtn) authSignInBtn.disabled = true;
-      if (authFeedback) authFeedback.textContent = 'در حال ورود...';
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (authSignInBtn) authSignInBtn.disabled = false;
-      if (error) {
-        if (authFeedback) authFeedback.textContent = 'ایمیل یا رمز عبور نادرست است یا حساب مسدود شده است.';
-        return;
-      }
-      if (authFeedback) authFeedback.textContent = '';
-      await syncAuthUi();
-    });
-  }
-
-  if (authSignUpBtn) {
-    authSignUpBtn.addEventListener('click', async () => {
-      if (!sb) {
-        if (authFeedback) authFeedback.textContent = 'اتصال به سرور برقرار نیست. لطفاً صفحه را رفرش کنید.';
-        return;
-      }
-      const email = document.getElementById('authEmail')?.value.trim() || '';
-      const password = document.getElementById('authPassword')?.value || '';
-      if (!email || password.length < 6) {
-        if (authFeedback) authFeedback.textContent = 'ایمیل معتبر و رمز عبور حداقل ۶ کاراکتری وارد کنید.';
-        return;
-      }
-      authSignUpBtn.disabled = true;
-      if (authFeedback) authFeedback.textContent = 'در حال ساخت حساب...';
-      const { error } = await sb.auth.signUp({ email, password });
-      authSignUpBtn.disabled = false;
-      if (error) {
-        if (authFeedback) authFeedback.textContent = error.message;
-        return;
-      }
-      if (authFeedback) authFeedback.textContent = 'حساب ساخته شد. در صورت نیاز ایمیل تایید را بررسی کنید.';
-      await syncAuthUi();
-    });
-  }
-
-  if (authSignOutBtn && sb) {
-    authSignOutBtn.addEventListener('click', async () => {
-      await sb.auth.signOut();
-      await syncAuthUi();
-    });
-  }
-
-  if (sb) {
-    await syncAuthUi();
   }
 }
 

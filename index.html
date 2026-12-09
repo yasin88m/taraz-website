@@ -31,7 +31,6 @@
         <a href="#differentiators">چرا تراز؟</a>
         <a href="#features">نقشه امکانات</a>
         <a href="#about">درباره ما</a>
-        <button type="button" class="nav-auth-btn" id="authNavBtn">ورود به حساب</button>
       </nav>
 
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="باز کردن منو" aria-expanded="false">
@@ -137,7 +136,9 @@
           <p>تمامی قابلیت‌های تراز بر پایه دقت ریالی، امنیت حریم خصوصی و ساختار مالی کاربران ایرانی طراحی شده‌اند.</p>
         </div>
 
-        <div class="seven-features-grid">
+        <div class="diff-slider" id="diffSlider">
+          <div class="diff-slider-viewport">
+            <div class="seven-features-grid diff-track" id="diffTrack">
           <article class="diff-card">
             <div class="svg-icon-box" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
@@ -190,11 +191,18 @@
             <div class="svg-icon-box green" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <div class="wide-card-body">
-              <h3>امکان ایجاد خانواده و کنترل وضعیت مالی فرزندان (چشم والد)</h3>
-              <p>در بخش چشم والد، گروه خانوادگی خود را با کد دعوت اختصاصی بسازید و فرزندان را به آن اضافه کنید. والدین می‌توانند وضعیت مالی، مخارج و انتقال‌های ارسالی به فرزندان را به‌صورت شفاف و یکپارچه رصد و مدیریت نمایند.</p>
+              <div class="wide-card-body">
+                <h3>امکان ایجاد خانواده و کنترل وضعیت مالی فرزندان (چشم والد)</h3>
+                <p>در بخش چشم والد، گروه خانوادگی خود را با کد دعوت اختصاصی بسازید و فرزندان را به آن اضافه کنید. والدین می‌توانند وضعیت مالی، مخارج و انتقال‌های ارسالی به فرزندان را به‌صورت شفاف و یکپارچه رصد و مدیریت نمایند.</p>
+              </div>
+            </article>
             </div>
-          </article>
+          </div>
+          <div class="diff-slider-controls">
+            <button type="button" class="diff-nav-btn" id="diffPrevBtn" aria-label="مزیت قبلی">‹</button>
+            <div class="diff-dots" id="diffDots" aria-label="انتخاب اسلاید"></div>
+            <button type="button" class="diff-nav-btn" id="diffNextBtn" aria-label="مزیت بعدی">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -339,37 +347,16 @@
 
     <!-- بخش چهارم: درباره ما (About Us) -->
     <section class="section section-light" id="about">
-      <div class="container about-grid">
+      <div class="container about-single">
         <div class="about-content">
           <span class="section-kicker">درباره ما</span>
-          <h2>ساخته‌شده برای شفافیت مالی واقعی، بدون فروش اطلاعات شما</h2>
+          <h2>ساخته‌شده برای آرامش مالی، بدون فروش اطلاعات شما</h2>
           <p>
             ایده <strong>تراز</strong> از یک دغدغه ساده شکل گرفت: چرا بسیاری از اپلیکیشن‌های مالی یا بیش از حد پیچیده‌اند، یا با پیامک‌های بانکی ایرانی سازگار نیستند، و یا اطلاعات مالی کاربران را روی سرورهای ناشناس ذخیره می‌کنند؟
           </p>
           <p>
-            ما در تیم توسعه تراز تصمیم گرفتیم یک ابزار بومی، مدرن و بر پایه فناوری‌های روز اندروید (Kotlin و Jetpack Compose) بسازیم که در آن <strong>تمام محاسبات به‌صورت محلی، دقیق و شفاف</strong> انجام شود. چه برای مدیریت هزینه‌های شخصی و خانواده و چه برای کنترل فروش مغازه و چک‌های کاری، تراز همراه همیشگی و قابل اعتماد شماست.
+            ما در تیم تراز ابزاری بومی، ساده و امن طراحی کردیم تا <strong>تمام محاسبات مالی به‌صورت دقیق و تحت کنترل کامل خودتان</strong> انجام شود. چه برای مدیریت هزینه‌های شخصی و خانواده و چه برای کنترل فروش مغازه و چک‌های کاری، تراز همراه همیشگی و قابل اعتماد شماست.
           </p>
-          <div class="about-principles">
-            <div class="principle">
-              <strong>شفافیت کامل</strong>
-              <span>بدون هزینه‌های پنهان و بدون ثبت خودسرانه تراکنش</span>
-            </div>
-            <div class="principle">
-              <strong>توسعه مستمر</strong>
-              <span>به‌روزرسانی مداوم از نسخه ۰.۱ تا نسخه ۱۰.۲.۵ با بیش از ۲۰ قابلیت کلیدی</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-card">
-          <h3>شناسنامه فنی پروژه تراز</h3>
-          <ul class="tech-list">
-            <li><span>پلتفرم هدف:</span> <strong>اندروید ۸.۰ به بالا (API 26+)</strong></li>
-            <li><span>معماری و رابط کاربری:</span> <strong>Kotlin + Material 3 Compose</strong></li>
-            <li><span>پایگاه داده محلی:</span> <strong>Room SQLite + بکاپ رمزدار</strong></li>
-            <li><span>هوش مصنوعی و تحلیل:</span> <strong>دستیار متنی هوشمند + OCR محلی</strong></li>
-            <li><span>تقویم و واحد پول:</span> <strong>شمسی (جلالی) + هسته ریالی بدون خطا</strong></li>
-            <li><span>نسخه جاری:</span> <strong>v10.2.5 (پایدار با امضای Release)</strong></li>
-          </ul>
         </div>
       </div>
     </section>
@@ -387,7 +374,7 @@
             <ul class="download-checklist">
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                نصب مستقل و ایمن با امضای Release ثابت (به‌زودی)
+                نصب مستقیم و ایمن روی گوشی اندروید (به‌زودی)
               </li>
               <li>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
@@ -431,7 +418,7 @@
         <div class="waitlist-panel" id="waitlistPanel">
           <div class="waitlist-head">
             <div>
-              <span class="badge-pill dark">متصل به پایگاه داده ابری تراز</span>
+              <span class="badge-pill dark">ارتباط مستقیم با تیم تراز</span>
               <h3>اطلاع‌رسانی انتشار یا ارسال پیام</h3>
               <p>ایمیل یا شماره موبایل خود را ثبت کنید تا به محض انتشار نسخه جدید با شما تماس بگیریم، یا پیام خود را برای تیم تراز بفرستید.</p>
             </div>
@@ -486,60 +473,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- مودال حساب کاربری تراز -->
-  <div class="taraz-modal-backdrop" id="authModal" hidden>
-    <div class="taraz-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-      <button type="button" class="taraz-modal-close" id="authModalClose" aria-label="بستن پنجره">×</button>
-      <div id="authGuestView">
-        <span class="badge-pill">حساب کاربری ابری تراز</span>
-        <h3 id="authModalTitle">ورود یا ثبت‌نام در تراز</h3>
-        <p class="modal-subtitle">با حساب اپلیکیشن تراز خود وارد شوید تا وضعیت حساب و اطلاعات همگام‌سازی خود را مشاهده کنید.</p>
-        <form id="authLoginForm" class="modal-form">
-          <label class="field-group">
-            <span>ایمیل</span>
-            <input type="email" id="authEmail" required placeholder="name@example.com" autocomplete="email" />
-          </label>
-          <label class="field-group">
-            <span>رمز عبور</span>
-            <input type="password" id="authPassword" required placeholder="••••••••" autocomplete="current-password" minlength="6" />
-          </label>
-          <div class="modal-actions">
-            <button type="submit" class="btn btn-primary btn-block" id="authSignInBtn">ورود به حساب</button>
-            <button type="button" class="btn btn-outline btn-block" id="authSignUpBtn">ساخت حساب جدید</button>
-          </div>
-          <p class="modal-feedback" id="authFeedback" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <div id="authUserView" hidden>
-        <span class="badge-pill">حساب فعال تراز</span>
-        <h3 id="userDisplayName">کاربر تراز</h3>
-        <p class="modal-subtitle" id="userEmailText"></p>
-        <div class="user-summary-grid">
-          <div class="summary-box">
-            <span>وضعیت حساب</span>
-            <strong id="userStatusBadge">فعال</strong>
-          </div>
-          <div class="summary-box">
-            <span>واحد پول</span>
-            <strong id="userCurrencyText">تومان</strong>
-          </div>
-          <div class="summary-box">
-            <span>کارت‌های ثبت‌شده</span>
-            <strong id="userCardsCount">0</strong>
-          </div>
-          <div class="summary-box">
-            <span>تراکنش‌های ابری</span>
-            <strong id="userTxCount">0</strong>
-          </div>
-        </div>
-        <div class="modal-actions" style="margin-top:16px;">
-          <a href="https://admin.tarazfinance.ir" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="adminPortalLink" hidden>ورود به پنل مدیریت کاربران</a>
-          <button type="button" class="btn btn-outline btn-block" id="authSignOutBtn">خروج از حساب</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="vendor/supabase.js" defer></script>
   <script src="supabase-config.js" defer></script>

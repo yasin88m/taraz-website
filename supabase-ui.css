@@ -1,23 +1,109 @@
 /* =========================================================
-   Supabase Website Integration: Nav Auth, Waitlist, Modal
+   Taraz Slider, About Single, & Waitlist Form Styles
 ========================================================= */
-.nav-auth-btn {
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #FFFFFF;
-  background: linear-gradient(135deg, #2466C2 0%, #1D4ED8 100%);
-  border: none;
-  border-radius: 999px;
-  padding: 9px 18px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(36, 102, 194, 0.24);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+[hidden] {
+  display: none !important;
 }
 
-.nav-auth-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(36, 102, 194, 0.32);
+.diff-slider {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.diff-slider-viewport {
+  position: relative;
+}
+
+.diff-track {
+  display: block !important;
+}
+
+.diff-track .diff-card {
+  display: none;
+  margin: 0 auto;
+  animation: diffFadeIn 0.35s ease;
+}
+
+.diff-track .diff-card.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  min-height: 220px;
+  justify-content: center;
+}
+
+.diff-track .diff-card.wide-card.is-active {
+  flex-direction: row;
+  align-items: center;
+}
+
+@keyframes diffFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.diff-slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.diff-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--navy);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.diff-nav-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.diff-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  background: #CBD5E1;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.diff-dot.active {
+  width: 26px;
+  background: var(--primary);
+}
+
+.about-single {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-single .about-content p {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.9;
 }
 
 .waitlist-panel {
@@ -102,125 +188,17 @@
   color: #FCA5A5;
 }
 
-.taraz-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  background: rgba(15, 23, 42, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.taraz-modal-backdrop[hidden] {
-  display: none;
-}
-
-.taraz-modal {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: #FFFFFF;
-  color: var(--navy);
-  border-radius: 22px;
-  padding: 28px;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
-}
-
-.taraz-modal .field-group {
-  color: var(--navy);
-}
-
-.taraz-modal .field-group input {
-  background: #F8FAFC;
-  color: var(--navy);
-  border-color: var(--border);
-}
-
-.taraz-modal-close {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: #F8FAFC;
-  color: var(--navy);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.taraz-modal h3 {
-  margin: 10px 0 6px;
-  font-size: 1.3rem;
-}
-
-.modal-subtitle {
-  margin: 0 0 18px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.modal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.modal-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.modal-feedback {
-  margin: 4px 0 0;
-  font-size: 0.86rem;
-  color: #DC2626;
-  min-height: 1.2em;
-}
-
-.user-summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.summary-box {
-  background: #F8FAFC;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px;
-}
-
-.summary-box span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.summary-box strong {
-  font-size: 1rem;
-  color: var(--navy);
-}
-
 @media (max-width: 720px) {
+  .diff-track .diff-card.wide-card.is-active {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .waitlist-grid {
     grid-template-columns: 1fr;
   }
 
   .waitlist-panel {
-    padding: 22px 18px;
-  }
-
-  .taraz-modal {
     padding: 22px 18px;
   }
 }
