@@ -365,19 +365,29 @@ function initDifferentiatorsSlider() {
   const cards = Array.from(track.querySelectorAll('.diff-card'));
   if (cards.length === 0) return;
 
+  let perSlide = window.innerWidth <= 760 ? 1 : 2;
+  let totalSlides = Math.ceil(cards.length / perSlide);
   let current = 0;
   let timer = null;
 
-  if (dotsWrap) {
-    dotsWrap.innerHTML = cards
-      .map((_, i) => `<button type="button" class="diff-dot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="اسلاید ${i + 1}"></button>`)
+  function renderDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = Array.from({ length: totalSlides })
+      .map((_, i) => `<button type="button" class="diff-dot${i === current ? ' active' : ''}" data-slide="${i}" aria-label="اسلاید ${i + 1}"></button>`)
       .join('');
   }
 
   function showSlide(index) {
-    current = (index + cards.length) % cards.length;
+    totalSlides = Math.ceil(cards.length / perSlide);
+    current = ((index % totalSlides) + totalSlides) % totalSlides;
+    const start = current * perSlide;
+    const end = start + perSlide;
+    const activeCount = Math.min(end, cards.length) - start;
+
     cards.forEach((card, i) => {
-      card.classList.toggle('is-active', i === current);
+      const active = i >= start && i < end;
+      card.classList.toggle('is-active', active);
+      card.classList.toggle('is-solo-last', perSlide > 1 && active && activeCount === 1);
     });
     if (dotsWrap) {
       dotsWrap.querySelectorAll('.diff-dot').forEach((dot, i) => {
@@ -386,9 +396,23 @@ function initDifferentiatorsSlider() {
     }
   }
 
+  window.addEventListener('resize', () => {
+    const nextPerSlide = window.innerWidth <= 760 ? 1 : 2;
+    if (nextPerSlide !== perSlide) {
+      const firstVisibleCardIdx = current * perSlide;
+      perSlide = nextPerSlide;
+      totalSlides = Math.ceil(cards.length / perSlide);
+      current = Math.floor(firstVisibleCardIdx / perSlide);
+      renderDots();
+      showSlide(current);
+    }
+  });
+
+  renderDots();
+
   function startAuto() {
     stopAuto();
-    timer = setInterval(() => showSlide(current + 1), 5000);
+    timer = setInterval(() => showSlide(current + 1), 3000);
   }
 
   function stopAuto() {
