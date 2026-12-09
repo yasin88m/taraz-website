@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تراز | دستیار هوشمند و امن مدیریت مالی شخصی و کسب‌وکار</title>
+  <meta name="description" content="اپلیکیشن تراز؛ مدیریت هوشمند پیامک‌های بانکی، چک و اقساط، دستیار گفت‌وگویی فارسی آفلاین و گزارش‌های دقیق مالی با بالاترین سطح امنیت و حریم خصوصی." />
+  <meta name="theme-color" content="#2466C2" />
+  <link rel="icon" type="image/png" href="assets/taraz-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="supabase-ui.css" />
+</head>
+<body>
+  <!-- نوار ناوبری -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="صفحه اصلی تراز">
+        <span class="brand-logo">
+          <img src="assets/taraz-logo.png" alt="آیکون اصلی اپلیکیشن تراز" width="38" height="38" />
+        </span>
+        <span class="brand-text">
+          <strong>تَراز</strong>
+          <small>مدیریت مالی هوشمند</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="منوی اصلی">
+        <a href="#differentiators">چرا تراز؟</a>
+        <a href="#features">نقشه امکانات</a>
+        <a href="#about">درباره ما</a>
+        <button type="button" class="nav-auth-btn" id="authNavBtn">ورود به حساب</button>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="باز کردن منو" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- بخش اول: هیرو با ۳ صفحه واقعی اپلیکیشن تراز -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-stacked">
+        <div class="hero-top-content">
+          <div class="badge-pill">
+            <span class="pulse-dot"></span>
+            <span>نسخه ۱۰.۲.۵ اندروید • کاملاً آفلاین و امن</span>
+          </div>
+          <h1>
+            با <span class="brand-blue">تراز</span> دخل و خرجتو <span class="brand-green">تراز</span> کن!
+          </h1>
+          <p class="hero-subtitle">
+            <strong>تراز</strong> پیامک‌های بانکی و اسکرین‌شات‌ها را با دقت تحلیل می‌کند، چک و اقساط شمسی را سر وقت یادآوری می‌نماید و با دستیار شخصی هوشمند خود در هر لحظه پاسخ‌گوی وضعیت مالی شما و خانواده‌تان است.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              دانلود اپلیکیشن (به‌زودی)
+            </a>
+            <a href="#differentiators" class="btn btn-outline btn-lg">
+              آشنایی با امکانات تراز
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <strong>۱۰۰٪ آفلاین</strong>
+              <span>بدون نیاز به اینترنت برای ثبت و گزارش</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>حریم خصوصی واقعی</strong>
+              <span>بدون ذخیره رمز کارت و اطلاعات حساس</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <strong>تقویم شمسی دقیق</strong>
+              <span>بودجه، چک و اقساط ماهانه</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- نمایش سه‌گانه تصاویر واقعی اپلیکیشن تراز در فریم واقعی آیفون با افکت گلس -->
+        <div class="hero-screens-showcase" aria-label="نمایش سه صفحه واقعی اپلیکیشن تراز">
+
+          <!-- ۱. صفحه گزارش‌ها -->
+          <div class="iphone-wrapper side-right" id="screen-reports">
+            <div class="real-iphone-frame">
+              <div class="real-iphone-screen">
+                <img src="assets/screen-reports.png" alt="صفحه گزارش‌ها و تحلیل دسته‌بندی‌ها در اپلیکیشن تراز" loading="eager" />
+                <div class="iphone-glass" aria-hidden="true"></div>
+              </div>
+              <img class="real-iphone-bezel" src="assets/iphone-frame.png" alt="" aria-hidden="true" />
+            </div>
+            <div class="screen-caption">گزارش‌ها و تحلیل دسته‌بندی</div>
+          </div>
+
+          <!-- ۲. صفحه اصلی -->
+          <div class="iphone-wrapper center-main" id="screen-home">
+            <div class="real-iphone-frame">
+              <div class="real-iphone-screen">
+                <img src="assets/screen-home.png" alt="صفحه اصلی و داشبورد مالی اپلیکیشن تراز" loading="eager" />
+                <div class="iphone-glass" aria-hidden="true"></div>
+              </div>
+              <img class="real-iphone-bezel" src="assets/iphone-frame.png" alt="" aria-hidden="true" />
+            </div>
+            <div class="screen-caption primary">صفحه اصلی تراز</div>
+          </div>
+
+          <!-- ۳. صفحه چت‌بات / دستیار هوشمند -->
+          <div class="iphone-wrapper side-left" id="screen-chatbot">
+            <div class="real-iphone-frame">
+              <div class="real-iphone-screen">
+                <img src="assets/screen-chatbot.png" alt="صفحه دستیار هوشمند گفت‌وگویی تراز" loading="eager" />
+                <div class="iphone-glass" aria-hidden="true"></div>
+              </div>
+              <img class="real-iphone-bezel" src="assets/iphone-frame.png" alt="" aria-hidden="true" />
+            </div>
+            <div class="screen-caption">دستیار هوشمند آفلاین</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش دوم: چرا اپلیکیشن تراز انتخاب شماست؟ -->
+    <section class="section section-light" id="differentiators">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">مزیت‌های کلیدی تراز</span>
+          <h2>چرا اپلیکیشن تراز انتخاب شماست؟</h2>
+          <p>تمامی قابلیت‌های تراز بر پایه دقت ریالی، امنیت حریم خصوصی و ساختار مالی کاربران ایرانی طراحی شده‌اند.</p>
+        </div>
+
+        <div class="seven-features-grid">
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <h3>دستیار شخصی هوشمند</h3>
+            <p>با دستیار متنی تراز گفت‌وگو کنید تا هزینه‌های ماهانه، تراکنش‌های یک تاریخ شمسی خاص یا اقساط پیش‌رو را فوری خلاصه کند. تمام پاسخ‌ها بر پایه داده‌های واقعی و با تأیید نهایی شما انجام می‌شود.</p>
+          </article>
+
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            </div>
+            <h3>تشخیص خودکار پیامک‌های بانکی</h3>
+            <p>مبلغ، نوع تراکنش (واریز یا برداشت)، بانک و ۴ رقم آخر یا شناسه ۹ رقمی کارت را از پیامک‌های بانکی ایران استخراج می‌کند. پیامک‌های رمز پویا را خودکار نادیده گرفته و پس از تأیید شما ثبت می‌نماید.</p>
+          </article>
+
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <h3>سیستم یادآوری اقساط و چک‌ها</h3>
+            <p>اقساط ماهانه و چک‌های یک‌باره را با تقویم شمسی ثبت کنید و مجموع سررسیدهای پرداخت‌نشده تا پایان ماه جاری را ببینید. تراز دو روز قبل از موعد سررسید در ساعت ۹ صبح با آلارم اختصاصی به شما یادآوری می‌کند.</p>
+          </article>
+
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            </div>
+            <h3>محاسبه دقیق وضعیت مالی و مخارج</h3>
+            <p>با هسته حسابداری ریالی بدون خطای اعشار، موجودی کل کارت‌ها، درآمد، هزینه و خالص جریان مالی را دقیق محاسبه می‌کند. انتقال‌های داخلی بین کارت‌های خودتان را از آمار مخارج جدا نگه می‌دارد.</p>
+          </article>
+
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg>
+            </div>
+            <h3>نرخ لحظه‌ای ارز و ماشین حساب ارزی</h3>
+            <p>نرخ لحظه‌ای دلار، یورو، پوند، درهم، لیر، تتر و طلای ۱۸ عیار را همراه با امکان تنظیم نرخ دستی مشاهده کنید. با مبدل داخلی ارز و بخش دارایی‌ها، ارزش کل و سود و زیان سبد ارزی و طلا را بسنجید.</p>
+          </article>
+
+          <article class="diff-card">
+            <div class="svg-icon-box" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </div>
+            <h3>امکان پشتیبان‌گیری از حساب</h3>
+            <p>از تمامی تراکنش‌ها، کارت‌ها و اقساط خود خروجی بکاپ رمزنگاری‌شده تهیه کنید تا در زمان تعویض گوشی به‌سادگی بازیابی شوند. همچنین با حساب ابری تراز، داده‌های شما به‌صورت امن همگام‌سازی می‌شوند.</p>
+          </article>
+
+          <article class="diff-card wide-card">
+            <div class="svg-icon-box green" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="wide-card-body">
+              <h3>امکان ایجاد خانواده و کنترل وضعیت مالی فرزندان (چشم والد)</h3>
+              <p>در بخش چشم والد، گروه خانوادگی خود را با کد دعوت اختصاصی بسازید و فرزندان را به آن اضافه کنید. والدین می‌توانند وضعیت مالی، مخارج و انتقال‌های ارسالی به فرزندان را به‌صورت شفاف و یکپارچه رصد و مدیریت نمایند.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش سوم: نقشه خوشه‌ای امکانات تراز (Interactive Cluster Mind-Map) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">نقشه قابلیت‌های تراز</span>
+          <h2>تمام ابزارهای مالی متصل به هسته هوشمند تراز</h2>
+          <p>روی هر گره از نقشه کلیک کنید تا صفحه مرتبط در موبایل مرکزی باز شود و جزئیات کامل آن را ببینید:</p>
+        </div>
+
+        <div class="cluster-map" id="clusterMap">
+          <!-- خطوط اتصال خوشه‌ای SVG هماهنگ با چیدمان RTL (راست: x=660->525 ، چپ: x=340->475) -->
+          <svg class="cluster-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="activeBranchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0EA5E9"/>
+                <stop offset="50%" stop-color="#2466C2"/>
+                <stop offset="100%" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+            <!-- شاخه‌های سمت راست (cluster-right) -->
+            <path class="c-line active" data-node="transactions" d="M 665 75 C 585 75, 575 215, 520 250" />
+            <path class="c-line" data-node="cards" d="M 675 205 C 595 205, 575 250, 520 268" />
+            <path class="c-line" data-node="market" d="M 675 350 C 595 350, 575 305, 520 290" />
+            <path class="c-line" data-node="family" d="M 665 485 C 585 485, 575 345, 520 310" />
+
+            <!-- شاخه‌های سمت چپ (cluster-left) -->
+            <path class="c-line" data-node="reports" d="M 335 75 C 415 75, 425 215, 480 250" />
+            <path class="c-line" data-node="assistant" d="M 325 205 C 405 205, 425 250, 480 268" />
+            <path class="c-line" data-node="theme" d="M 325 350 C 405 350, 425 305, 480 290" />
+            <path class="c-line" data-node="settings" d="M 335 485 C 415 485, 425 345, 480 310" />
+          </svg>
+
+          <!-- ستون راست: ۴ گره خوشه‌ای -->
+          <div class="cluster-col cluster-right">
+            <button class="cluster-node active" type="button" data-node="transactions" aria-pressed="true">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>مدیریت تراکنش‌ها و پیامک</strong>
+                <small>جستجو، فیلتر، رسید و استخراج پیامک</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="cards" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>مدیریت کارت‌ها و انتقال</strong>
+                <small>انتقال بین کارت‌ها + کیف پول نقدی</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="market" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/><path d="M12 6v2m0 8v2"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>نرخ لحظه‌ای ارز و طلا</strong>
+                <small>دلار، یورو، تتر، طلای ۱۸ عیار و مبدل</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="family" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>خانواده و چشم والد</strong>
+                <small>مدیریت و رصد وضعیت مالی فرزندان</small>
+              </span>
+            </button>
+          </div>
+
+          <!-- موبایل مرکزی متصل به همه گره‌ها -->
+          <div class="cluster-hub">
+            <div class="hub-pulse-ring" aria-hidden="true"></div>
+            <div class="real-iphone-frame hub-phone">
+              <div class="real-iphone-screen">
+                <img id="clusterPhoneImg" src="assets/screen-transactions.png" alt="نمای صفحه مرتبط در اپلیکیشن تراز" loading="lazy" decoding="async" />
+                <div class="iphone-glass" aria-hidden="true"></div>
+              </div>
+              <img class="real-iphone-bezel" src="assets/iphone-frame.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <!-- ستون چپ: ۴ گره خوشه‌ای -->
+          <div class="cluster-col cluster-left">
+            <button class="cluster-node" type="button" data-node="reports" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>گزارش‌های تحلیلی و بودجه</strong>
+                <small>نمودار دایره‌ای، میله‌ای و خروجی CSV</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="assistant" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>دستیار شخصی هوشمند</strong>
+                <small>پرسش‌وپاسخ متنی و فوری مالی</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="theme" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>شخصی‌سازی و تم تیره</strong>
+                <small>۲۰ پالت رنگی + حالت شب چشم‌نواز</small>
+              </span>
+            </button>
+
+            <button class="cluster-node" type="button" data-node="settings" aria-pressed="false">
+              <span class="node-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="node-text">
+                <strong>تنظیمات و حساب ابری</strong>
+                <small>بکاپ رمزدار، زبان و واحد پول</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- پنل توضیحات بازشونده زیر موبایل مرکزی -->
+        <div class="cluster-detail-drawer" id="clusterDetailDrawer" aria-live="polite">
+          <!-- محتوا توسط JS رندر می‌شود -->
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش چهارم: درباره ما (About Us) -->
+    <section class="section section-light" id="about">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-kicker">درباره ما</span>
+          <h2>ساخته‌شده برای شفافیت مالی واقعی، بدون فروش اطلاعات شما</h2>
+          <p>
+            ایده <strong>تراز</strong> از یک دغدغه ساده شکل گرفت: چرا بسیاری از اپلیکیشن‌های مالی یا بیش از حد پیچیده‌اند، یا با پیامک‌های بانکی ایرانی سازگار نیستند، و یا اطلاعات مالی کاربران را روی سرورهای ناشناس ذخیره می‌کنند؟
+          </p>
+          <p>
+            ما در تیم توسعه تراز تصمیم گرفتیم یک ابزار بومی، مدرن و بر پایه فناوری‌های روز اندروید (Kotlin و Jetpack Compose) بسازیم که در آن <strong>تمام محاسبات به‌صورت محلی، دقیق و شفاف</strong> انجام شود. چه برای مدیریت هزینه‌های شخصی و خانواده و چه برای کنترل فروش مغازه و چک‌های کاری، تراز همراه همیشگی و قابل اعتماد شماست.
+          </p>
+          <div class="about-principles">
+            <div class="principle">
+              <strong>شفافیت کامل</strong>
+              <span>بدون هزینه‌های پنهان و بدون ثبت خودسرانه تراکنش</span>
+            </div>
+            <div class="principle">
+              <strong>توسعه مستمر</strong>
+              <span>به‌روزرسانی مداوم از نسخه ۰.۱ تا نسخه ۱۰.۲.۵ با بیش از ۲۰ قابلیت کلیدی</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-card">
+          <h3>شناسنامه فنی پروژه تراز</h3>
+          <ul class="tech-list">
+            <li><span>پلتفرم هدف:</span> <strong>اندروید ۸.۰ به بالا (API 26+)</strong></li>
+            <li><span>معماری و رابط کاربری:</span> <strong>Kotlin + Material 3 Compose</strong></li>
+            <li><span>پایگاه داده محلی:</span> <strong>Room SQLite + بکاپ رمزدار</strong></li>
+            <li><span>هوش مصنوعی و تحلیل:</span> <strong>دستیار متنی هوشمند + OCR محلی</strong></li>
+            <li><span>تقویم و واحد پول:</span> <strong>شمسی (جلالی) + هسته ریالی بدون خطا</strong></li>
+            <li><span>نسخه جاری:</span> <strong>v10.2.5 (پایدار با امضای Release)</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش پنجم: دانلود اپلیکیشن (به‌زودی) -->
+    <section class="section download-section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-info">
+            <span class="badge-pill dark">در حال آماده‌سازی برای انتشار عمومی</span>
+            <h2>دانلود اپلیکیشن تراز — به‌زودی...</h2>
+            <p>
+              نسخه نهایی اپلیکیشن تراز در مرحله تست و آماده‌سازی نهایی قرار دارد و لینک‌های دانلود مستقیم به‌زودی در همین بخش فعال خواهند شد.
+            </p>
+            <ul class="download-checklist">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                نصب مستقل و ایمن با امضای Release ثابت (به‌زودی)
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                پشتیبانی کامل از زبان فارسی و تقویم شمسی
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                امکان پشتیبان‌گیری رمزدار و همگام‌سازی ابری
+              </li>
+            </ul>
+          </div>
+
+          <div class="download-boxes">
+            <div class="apk-option recommended">
+              <div class="apk-header">
+                <span class="apk-badge">به‌زودی...</span>
+                <strong>نسخه ۶۴ بیتی اندروید (arm64-v8a)</strong>
+              </div>
+              <p>مناسب برای اکثر گوشی‌های اندرویدی امروزی — در انتظار انتشار نهایی.</p>
+              <button class="btn btn-primary btn-block download-trigger" data-arch="arm64-v8a" data-version="10.2.5">
+                به‌زودی منتشر می‌شود...
+              </button>
+            </div>
+
+            <div class="apk-option">
+              <div class="apk-header">
+                <span class="apk-badge secondary">به‌زودی...</span>
+                <strong>نسخه ۳۲ بیتی اندروید (armeabi-v7a)</strong>
+              </div>
+              <p>مناسب برای دستگاه‌های اندرویدی قدیمی‌تر — در انتظار انتشار نهایی.</p>
+              <button class="btn btn-outline-light btn-block download-trigger" data-arch="armeabi-v7a" data-version="10.2.5">
+                به‌زودی منتشر می‌شود...
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="download-toast" id="downloadToast" role="status" aria-live="polite" hidden></div>
+
+        <!-- فرم اطلاع‌رسانی انتشار نسخه و ارتباط با ما (متصل به سوپابیس) -->
+        <div class="waitlist-panel" id="waitlistPanel">
+          <div class="waitlist-head">
+            <div>
+              <span class="badge-pill dark">متصل به پایگاه داده ابری تراز</span>
+              <h3>اطلاع‌رسانی انتشار یا ارسال پیام</h3>
+              <p>ایمیل یا شماره موبایل خود را ثبت کنید تا به محض انتشار نسخه جدید با شما تماس بگیریم، یا پیام خود را برای تیم تراز بفرستید.</p>
+            </div>
+          </div>
+          <form class="waitlist-form" id="waitlistForm">
+            <div class="waitlist-grid">
+              <label class="field-group">
+                <span>نام و نام خانوادگی</span>
+                <input type="text" id="waitlistName" name="full_name" placeholder="مثلاً: علی محمدی" maxlength="100" />
+              </label>
+              <label class="field-group">
+                <span>ایمیل یا شماره موبایل *</span>
+                <input type="text" id="waitlistContact" name="contact" placeholder="example@mail.com یا 0912..." required minlength="4" maxlength="200" />
+              </label>
+              <label class="field-group">
+                <span>موضوع</span>
+                <select id="waitlistSource" name="source">
+                  <option value="waitlist">اطلاع‌رسانی انتشار نسخه جدید</option>
+                  <option value="contact">ارسال پیام / پیشنهاد / پشتیبانی</option>
+                </select>
+              </label>
+            </div>
+            <label class="field-group">
+              <span>پیام یا توضیح (اختیاری)</span>
+              <textarea id="waitlistMessage" name="message" rows="2" placeholder="اگر سوال یا پیشنهادی دارید اینجا بنویسید..." maxlength="2000"></textarea>
+            </label>
+            <div class="waitlist-actions">
+              <button type="submit" class="btn btn-primary" id="waitlistSubmitBtn">ثبت در سامانه تراز</button>
+              <span class="waitlist-status" id="waitlistStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- فوتر -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>تَراز — مدیریت مالی هوشمند</strong>
+        <p>تعادل هوشمند میان درآمد، هزینه و آرامش شما. طراحی‌شده با استانداردهای روز حریم خصوصی.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#differentiators">چرا تراز؟</a>
+        <a href="#features">نقشه امکانات</a>
+        <a href="#about">درباره ما</a>
+        <a href="#download">دانلود (به‌زودی)</a>
+      </div>
+      <div class="footer-copy">
+        © ۱۴۰۵ پروژه اپلیکیشن تراز • تمامی حقوق محفوظ است.
+      </div>
+    </div>
+  </footer>
+
+  <!-- مودال حساب کاربری تراز -->
+  <div class="taraz-modal-backdrop" id="authModal" hidden>
+    <div class="taraz-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button type="button" class="taraz-modal-close" id="authModalClose" aria-label="بستن پنجره">×</button>
+      <div id="authGuestView">
+        <span class="badge-pill">حساب کاربری ابری تراز</span>
+        <h3 id="authModalTitle">ورود یا ثبت‌نام در تراز</h3>
+        <p class="modal-subtitle">با حساب اپلیکیشن تراز خود وارد شوید تا وضعیت حساب و اطلاعات همگام‌سازی خود را مشاهده کنید.</p>
+        <form id="authLoginForm" class="modal-form">
+          <label class="field-group">
+            <span>ایمیل</span>
+            <input type="email" id="authEmail" required placeholder="name@example.com" autocomplete="email" />
+          </label>
+          <label class="field-group">
+            <span>رمز عبور</span>
+            <input type="password" id="authPassword" required placeholder="••••••••" autocomplete="current-password" minlength="6" />
+          </label>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="authSignInBtn">ورود به حساب</button>
+            <button type="button" class="btn btn-outline btn-block" id="authSignUpBtn">ساخت حساب جدید</button>
+          </div>
+          <p class="modal-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="authUserView" hidden>
+        <span class="badge-pill">حساب فعال تراز</span>
+        <h3 id="userDisplayName">کاربر تراز</h3>
+        <p class="modal-subtitle" id="userEmailText"></p>
+        <div class="user-summary-grid">
+          <div class="summary-box">
+            <span>وضعیت حساب</span>
+            <strong id="userStatusBadge">فعال</strong>
+          </div>
+          <div class="summary-box">
+            <span>واحد پول</span>
+            <strong id="userCurrencyText">تومان</strong>
+          </div>
+          <div class="summary-box">
+            <span>کارت‌های ثبت‌شده</span>
+            <strong id="userCardsCount">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>تراکنش‌های ابری</span>
+            <strong id="userTxCount">0</strong>
+          </div>
+        </div>
+        <div class="modal-actions" style="margin-top:16px;">
+          <a href="https://admin.tarazfinance.ir" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="adminPortalLink" hidden>ورود به پنل مدیریت کاربران</a>
+          <button type="button" class="btn btn-outline btn-block" id="authSignOutBtn">خروج از حساب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/supabase.js" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

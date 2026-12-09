@@ -1,0 +1,226 @@
+/* =========================================================
+   Supabase Website Integration: Nav Auth, Waitlist, Modal
+========================================================= */
+.nav-auth-btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #2466C2 0%, #1D4ED8 100%);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(36, 102, 194, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-auth-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(36, 102, 194, 0.32);
+}
+
+.waitlist-panel {
+  margin-top: 28px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  color: #FFFFFF;
+}
+
+.waitlist-head h3 {
+  margin: 10px 0 6px;
+  font-size: 1.35rem;
+}
+
+.waitlist-head p {
+  margin: 0 0 18px;
+  color: #CBD5E1;
+  font-size: 0.95rem;
+}
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #E2E8F0;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: #38BDF8;
+}
+
+.waitlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.waitlist-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.waitlist-status.success {
+  color: #4ADE80;
+}
+
+.waitlist-status.error {
+  color: #FCA5A5;
+}
+
+.taraz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.taraz-modal-backdrop[hidden] {
+  display: none;
+}
+
+.taraz-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  color: var(--navy);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+}
+
+.taraz-modal .field-group {
+  color: var(--navy);
+}
+
+.taraz-modal .field-group input {
+  background: #F8FAFC;
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.taraz-modal-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.taraz-modal h3 {
+  margin: 10px 0 6px;
+  font-size: 1.3rem;
+}
+
+.modal-subtitle {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modal-feedback {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: #DC2626;
+  min-height: 1.2em;
+}
+
+.user-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.summary-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.summary-box strong {
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+@media (max-width: 720px) {
+  .waitlist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .waitlist-panel {
+    padding: 22px 18px;
+  }
+
+  .taraz-modal {
+    padding: 22px 18px;
+  }
+}
