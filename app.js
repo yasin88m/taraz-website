@@ -458,35 +458,51 @@ function getTarazSupabaseClient() {
   return window.__tarazSupabaseClient;
 }
 
-async function initSupabaseWebsiteIntegration() {
+async function fetchLiveReleasesWithTimeout(sb, timeoutMs = 3500) {
+  const timeoutPromise = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error('Supabase releases timeout')), timeoutMs)
+  );
+  const queryPromise = sb
+    .from('app_releases')
+    .select('version, arch, download_url, is_ready, release_notes')
+    .eq('is_current', true);
+  return Promise.race([queryPromise, timeoutPromise]);
+}
+
+function initSupabaseWebsiteIntegration() {
   const sb = getTarazSupabaseClient();
 
-  // 1. Load live app releases from Supabase
+  // 1. Load live app releases AFTER page load completes, with a strict 3.5s timeout
+  //    so slow/blocked Supabase connections never freeze the browser loading bar.
   if (sb) {
-    try {
-      const { data: releases } = await sb
-        .from('app_releases')
-        .select('version, arch, download_url, is_ready, release_notes')
-        .eq('is_current', true);
-
-      if (Array.isArray(releases) && releases.length > 0) {
-        releases.forEach((rel) => {
-          const btn = document.querySelector(`.download-trigger[data-arch="${rel.arch}"]`);
-          if (!btn) return;
-          btn.dataset.version = rel.version;
-          const card = btn.closest('.apk-option');
-          const badge = card?.querySelector('.apk-badge');
-          if (rel.is_ready && rel.download_url) {
-            btn.dataset.downloadUrl = rel.download_url;
-            btn.textContent = `دانلود مستقیم نسخه ${rel.version}`;
-            if (badge) badge.textContent = `نسخه ${rel.version}`;
-          } else if (badge) {
-            badge.textContent = `نسخه ${rel.version} • به‌زودی`;
-          }
-        });
+    const loadReleases = async () => {
+      try {
+        const { data: releases } = await fetchLiveReleasesWithTimeout(sb, 3500);
+        if (Array.isArray(releases) && releases.length > 0) {
+          releases.forEach((rel) => {
+            const btn = document.querySelector(`.download-trigger[data-arch="${rel.arch}"]`);
+            if (!btn) return;
+            btn.dataset.version = rel.version;
+            const card = btn.closest('.apk-option');
+            const badge = card?.querySelector('.apk-badge');
+            if (rel.is_ready && rel.download_url) {
+              btn.dataset.downloadUrl = rel.download_url;
+              btn.textContent = `دانلود مستقیم نسخه ${rel.version}`;
+              if (badge) badge.textContent = `نسخه ${rel.version}`;
+            } else if (badge) {
+              badge.textContent = `نسخه ${rel.version} • به‌زودی`;
+            }
+          });
+        }
+      } catch {
+        // Keep static fallback UI if offline or timed out
       }
-    } catch {
-      // Keep static fallback UI if offline
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(loadReleases, 0);
+    } else {
+      window.addEventListener('load', () => setTimeout(loadReleases, 50), { once: true });
     }
   }
 
