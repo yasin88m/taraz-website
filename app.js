@@ -458,61 +458,101 @@ function getTarazSupabaseClient() {
   return window.__tarazSupabaseClient;
 }
 
-async function fetchLiveReleasesWithTimeout(sb, timeoutMs = 3500) {
-  const timeoutPromise = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error('Supabase releases timeout')), timeoutMs)
-  );
-  const queryPromise = sb
-    .from('app_releases')
-    .select('version, arch, download_url, is_ready, release_notes')
-    .eq('is_current', true);
-  return Promise.race([queryPromise, timeoutPromise]);
+function loadScriptOnce(src) {
+  if (window.__loadedScripts && window.__loadedScripts[src]) {
+    return window.__loadedScripts[src];
+  }
+  window.__loadedScripts = window.__loadedScripts || {};
+  window.__loadedScripts[src] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(s);
+  });
+  return window.__loadedScripts[src];
+}
+
+async function ensureTarazSupabaseClient() {
+  if (typeof window === 'undefined' || !window.TARAZ_SUPABASE_CONFIG) return null;
+  if (!window.supabase) {
+    try {
+      await loadScriptOnce('vendor/supabase.js');
+    } catch {
+      return null;
+    }
+  }
+  return getTarazSupabaseClient();
+}
+
+async function fetchLiveReleasesWithAbort(timeoutMs = 2500) {
+  const cfg = typeof window !== 'undefined' ? window.TARAZ_SUPABASE_CONFIG : null;
+  if (!cfg || !cfg.url || !cfg.publishableKey || typeof fetch !== 'function') return null;
+
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    const endpoint = `${cfg.url}/rest/v1/app_releases?select=version,arch,download_url,is_ready,release_notes&is_current=eq.true`;
+    const res = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        apikey: cfg.publishableKey,
+        Authorization: `Bearer ${cfg.publishableKey}`,
+        Accept: 'application/json',
+      },
+      signal: controller ? controller.signal : undefined,
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } finally {
+    if (timerId) clearTimeout(timerId);
+  }
 }
 
 function initSupabaseWebsiteIntegration() {
-  const sb = getTarazSupabaseClient();
-
-  // 1. Load live app releases AFTER page load completes, with a strict 3.5s timeout
-  //    so slow/blocked Supabase connections never freeze the browser loading bar.
-  if (sb) {
-    const loadReleases = async () => {
-      try {
-        const { data: releases } = await fetchLiveReleasesWithTimeout(sb, 3500);
-        if (Array.isArray(releases) && releases.length > 0) {
-          releases.forEach((rel) => {
-            const btn = document.querySelector(`.download-trigger[data-arch="${rel.arch}"]`);
-            if (!btn) return;
-            btn.dataset.version = rel.version;
-            const card = btn.closest('.apk-option');
-            const badge = card?.querySelector('.apk-badge');
-            if (rel.is_ready && rel.download_url) {
-              btn.dataset.downloadUrl = rel.download_url;
-              btn.textContent = `دانلود مستقیم نسخه ${rel.version}`;
-              if (badge) badge.textContent = `نسخه ${rel.version}`;
-            } else if (badge) {
-              badge.textContent = `نسخه ${rel.version} • به‌زودی`;
-            }
-          });
-        }
-      } catch {
-        // Keep static fallback UI if offline or timed out
+  // 1. Load live app releases AFTER page load via lightweight fetch + AbortController (2.5s max)
+  //    so vendor/supabase.js (222 KB) is not downloaded on initial page load and blocked networks never hang.
+  const loadReleases = async () => {
+    try {
+      const releases = await fetchLiveReleasesWithAbort(2500);
+      if (Array.isArray(releases) && releases.length > 0) {
+        releases.forEach((rel) => {
+          const btn = document.querySelector(`.download-trigger[data-arch="${rel.arch}"]`);
+          if (!btn) return;
+          btn.dataset.version = rel.version;
+          const card = btn.closest('.apk-option');
+          const badge = card?.querySelector('.apk-badge');
+          if (rel.is_ready && rel.download_url) {
+            btn.dataset.downloadUrl = rel.download_url;
+            btn.textContent = `دانلود مستقیم نسخه ${rel.version}`;
+            if (badge) badge.textContent = `نسخه ${rel.version}`;
+          } else if (badge) {
+            badge.textContent = `نسخه ${rel.version} • به‌زودی`;
+          }
+        });
       }
-    };
-
-    if (document.readyState === 'complete') {
-      setTimeout(loadReleases, 0);
-    } else {
-      window.addEventListener('load', () => setTimeout(loadReleases, 50), { once: true });
+    } catch {
+      // Keep static fallback UI if offline or aborted
     }
+  };
+
+  if (document.readyState === 'complete') {
+    setTimeout(loadReleases, 0);
+  } else {
+    window.addEventListener('load', () => setTimeout(loadReleases, 50), { once: true });
   }
 
-  // 2. Waitlist & Contact form -> public.website_waitlist
+  // 2. Waitlist & Contact form -> lazy-load supabase.js only when user interacts/submits
   const waitlistForm = document.getElementById('waitlistForm');
   const waitlistStatus = document.getElementById('waitlistStatus');
   const waitlistSubmitBtn = document.getElementById('waitlistSubmitBtn');
   if (waitlistForm && waitlistStatus) {
+    waitlistForm.addEventListener('focusin', () => { ensureTarazSupabaseClient(); }, { once: true });
     waitlistForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const sb = await ensureTarazSupabaseClient();
       if (!sb) {
         waitlistStatus.textContent = 'اتصال به سرور برقرار نیست. لطفاً صفحه را رفرش کنید.';
         waitlistStatus.className = 'waitlist-status error';
